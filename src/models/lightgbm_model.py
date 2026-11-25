@@ -8,11 +8,24 @@ import pandas as pd
 
 from src.features.build import build_features
 
+# Single source of truth: also imported by src/models/forecasters.py
+LGBM_PARAMS = dict(
+    objective="poisson",
+    n_estimators=100,
+    learning_rate=0.05,
+    num_leaves=31,
+    random_state=42,
+    n_jobs=4,
+    verbosity=-1,
+)
+
+NON_FEATURES = {"unique_id", "ds", "y"}
+
 
 def train_lightgbm(
     data: pd.DataFrame, horizon: int = 28
 ) -> tuple[lgb.LGBMRegressor, pd.DataFrame]:
-    """Train on each series' history and forecast its final ``horizon`` days."""
+    """Train on everything up to the cutoff date and forecast the final ``horizon`` days."""
     if isinstance(horizon, bool) or not isinstance(horizon, Integral) or horizon < 1:
         raise ValueError("horizon must be a positive integer.")
 
@@ -37,31 +50,25 @@ def train_lightgbm(
 
     observations = observations.sort_values(["unique_id", "ds"])
     features = build_features(observations, horizon=horizon)
-    grouped = features.groupby("unique_id", observed=True, sort=False)
-    row_numbers = grouped.cumcount()
-    series_sizes = grouped["unique_id"].transform("size")
-    train_mask = row_numbers.lt(series_sizes - horizon)
-    forecast_rows = features.loc[~train_mask]
-    if forecast_rows.empty or train_mask.sum() == 0:
-        raise ValueError("Each series needs more observations than the forecast horizon.")
-    if forecast_rows.groupby("unique_id", observed=True).size().ne(horizon).any():
-        raise ValueError("Each series must contain at least one full forecast horizon.")
 
-    feature_columns = [
-        column for column in features.columns if column not in {"unique_id", "ds", "y"}
-    ]
+    # Date-based split: same calendar window for every series
+    cutoff = features["ds"].max() - pd.Timedelta(days=horizon)
+    train_mask = features["ds"] <= cutoff
+    forecast_rows = features.loc[~train_mask]
+    if forecast_rows.empty or not train_mask.any():
+        raise ValueError("Not enough history for the requested forecast horizon.")
+
+    feature_columns = [c for c in features.columns if c not in NON_FEATURES]
     if not feature_columns:
         raise ValueError("No model features are available.")
 
-    model = lgb.LGBMRegressor(
-        objective="poisson",
-        n_estimators=100,
-        learning_rate=0.05,
-        num_leaves=31,
-        random_state=42,
-        n_jobs=4,
-        verbosity=-1,
-    )
+    # Safety net: LightGBM rejects string columns
+    obj_cols = features[feature_columns].select_dtypes("object").columns
+    if len(obj_cols):
+        features[obj_cols] = features[obj_cols].astype("category")
+        forecast_rows = features.loc[~train_mask]
+
+    model = lgb.LGBMRegressor(**LGBM_PARAMS)
     model.fit(features.loc[train_mask, feature_columns], features.loc[train_mask, "y"])
 
     predictions = model.predict(forecast_rows[feature_columns])

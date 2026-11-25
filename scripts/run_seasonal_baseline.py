@@ -32,7 +32,7 @@ def main() -> None:
     if args.max_series < 1:
         parser.error("--max-series must be positive.")
 
-    data = load_m5(max_series=args.max_series, use_cache=False)
+    data = load_m5(max_series=args.max_series, use_cache=True)
     metrics = backtest_seasonal_naive(data)
     forecast = seasonal_naive_forecast(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
