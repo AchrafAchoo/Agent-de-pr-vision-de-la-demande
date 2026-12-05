@@ -136,6 +136,8 @@ Interface permettant de visualiser les prévisions, l'erreur et les explications
 git clone <url-du-repo>
 cd Agent-de-prevision-de-la-demande
 pip install -r requirements.txt
+pip install datasetsforecast
+python -c "from datasetsforecast.m5 import M5; M5.download('data')"
 ```
 
 Dépendances principales : `pandas`, `lightgbm`, `shap`, `datasetsforecast`, `statsforecast`, `prophet`.
@@ -146,8 +148,9 @@ Charger les données M5 (première exécution : téléchargement, puis cache dan
 
 ```bash
 python scripts/load_m5.py
-```
+python -m scripts.run_backtest
 
+```
 ## Tests
 
 ```bash

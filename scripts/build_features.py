@@ -16,8 +16,3 @@ print(df.columns.tolist())
 print(df.isna().mean().sort_values(ascending=False).head(10))
 
 df.to_parquet("data/m5_features.parquet")
-
-for c in df.select_dtypes("object").columns:
-    if c not in ("unique_id",):
-        df[c] = df[c].astype("category")
-return df

@@ -1,3 +1,8 @@
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from src.loaders.m5 import load_m5
 from src.features.build import build_features
 from src.evaluation.backtest import run_backtest
@@ -14,7 +19,7 @@ summary, preds = run_backtest(
     n_folds=3,
 )
 
-print(summary.round(3))
+print(summary.drop(columns="cutoff").round(3))
 print(summary.groupby("model")[["mae", "rmse", "smape", "mase"]].mean().round(3))
 
 summary.to_csv("data/backtest_summary.csv", index=False)

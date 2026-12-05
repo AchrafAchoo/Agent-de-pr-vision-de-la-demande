@@ -3,7 +3,7 @@ import pandas as pd
 
 
 def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
-    df["dow"] = df["ds"].dt.dayofweek
+    df["dow"] = df["ds"].dt.day_of_week
     df["day"] = df["ds"].dt.day
     df["week"] = df["ds"].dt.isocalendar().week.astype(int)
     df["month"] = df["ds"].dt.month
