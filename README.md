@@ -189,5 +189,48 @@ sont exportées dans `data/m5_lightgbm_forecast.csv` avec les colonnes
 `--forecast-output` permettent de modifier la taille de l'échantillon et les
 chemins de sortie.
 
+Pour évaluer tous les fichiers de prévision déjà générés (M5 réel contre
+LightGBM et naïf saisonnier) :
+
+```bash
+python -m scripts.evaluate_saved_forecasts
+```
+
+Le résumé est écrit dans `data/saved_forecast_comparison.csv`. Il évalue les
+prévisions enregistrées sur leur holdout commun de 28 jours et leur intersection
+de séries, afin de comparer les modèles sur les mêmes observations. Utilisez
+`--scope each` pour obtenir les scores propres à chaque échantillon, qui ne sont
+pas directement comparables entre eux.
+
+Après avoir choisi le modèle à partir de cette évaluation, entraînez le modèle
+final sur toutes les dates disponibles des séries sélectionnées :
+
+```bash
+python scripts/train_final_lightgbm.py \
+  --max-series 3500 \
+  --model-output data/m5_lightgbm_final_3500.joblib
+```
+
+Cette étape inclut les 28 jours qui étaient réservés à l'évaluation. Elle
+conserve les paramètres LightGBM choisis et ne remplace pas l'artefact de
+holdout. `--max-series` limite le nombre de séries, pas les dates chargées.
+
+Pour générer une prévision future et les explications d'un article-magasin avec
+le modèle final entraîné sur 3 500 séries :
+
+```bash
+python scripts/predict_demand.py \
+  --unique-id FOODS_1_001_CA_1 \
+  --horizon 28 \
+  --model data/m5_lightgbm_final_3500.joblib \
+  --max-series 3500
+```
+
+Le script écrit un CSV de prévision et un JSON d'explications dans `data/`.
+Après la fin du calendrier M5, il dérive les variables de date, conserve le
+dernier prix connu et suppose qu'il n'y a pas d'événement ni de SNAP. Ces
+hypothèses sont affichées et doivent être remplacées par de vraies covariables
+futures avant un usage opérationnel.
+
 Le rapport du backtest et l'utilisation des explications LightGBM sont décrits
 dans [docs/model-quality-and-explanations.md](docs/model-quality-and-explanations.md).

@@ -11,7 +11,8 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     df["is_weekend"] = (df["dow"] >= 5).astype(int)
 
     if "event_name_1" in df.columns:
-        df["has_event"] = df["event_name_1"].notna().astype(int)
+        event_name = df["event_name_1"]
+        df["has_event"] = (event_name.notna() & event_name.ne("nan")).astype(int)
 
     # SNAP flag of the row's own state
     snap_cols = {"CA": "snap_CA", "TX": "snap_TX", "WI": "snap_WI"}

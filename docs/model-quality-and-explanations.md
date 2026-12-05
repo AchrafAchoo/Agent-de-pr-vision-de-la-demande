@@ -80,4 +80,87 @@ returned factors need to reconstruct the complete prediction; the default
 top-three output is intended as a concise explanation.
 
 The explanation helper is tested to reconstruct the model prediction from all
-feature contributions. It is not yet wired into an API or user interface.
+feature contributions. The prediction helper calls it for each forecast day;
+the combined flow is not yet wired into an API or user interface.
+
+## Fair comparison of saved training runs
+
+Run:
+
+```bash
+python -m scripts.evaluate_saved_forecasts
+```
+
+The script discovers `data/m5_lightgbm_forecast*.csv` and compares the saved
+28-day forecasts on the intersection of series and dates, so model runs are
+scored against the same actual observations and seasonal-naive baseline. The
+current artifacts have 500 series in common. It writes the results to
+`data/saved_forecast_comparison.csv`. Use `--scope each` to score every artifact
+on its full sample; those per-file scores are useful diagnostics but should not
+be used to rank models trained/evaluated on different series. This scores
+existing forecasts; it does not run additional rolling folds.
+
+The saved runs vary the number of training series, not the LightGBM
+hyperparameters. Their common-series results are:
+
+| Training series | MAE | RMSE | WAPE | sMAPE | MASE |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 500 | 1.017 | 2.268 | 98.506% | 149.776% | 1.102 |
+| 1,000 | 1.025 | 2.272 | 99.292% | 149.258% | 1.129 |
+| 2,500 | 1.033 | 2.267 | 100.021% | 148.856% | 1.175 |
+| 3,500 | 1.036 | 2.271 | 100.331% | 148.617% | 1.202 |
+| Seasonal naive | 1.154 | 2.917 | 111.730% | 82.467% | 1.158 |
+
+The 500-series run has the best MAE, WAPE, and MASE on the shared set; the
+2,500-series run has a marginally lower RMSE. All LightGBM runs have a 100%
+false-positive rate on zero-demand days, and the seasonal baseline is much
+better on sMAPE. The 3,500-series final model is selected for its wider
+3,500-series coverage in the API/UI, not because it wins this accuracy
+comparison. Treat the zero-demand behavior as a known product-quality issue.
+
+For the saved 3,500-series forecast on its full 3,500-series sample, the
+comparison is:
+
+| Metric | LightGBM | Seasonal naive |
+| --- | ---: | ---: |
+| MAE (sales/day) | 1.209 | 1.384 |
+| RMSE (sales/day) | 2.423 | 2.965 |
+| WAPE | 81.324% | 93.143% |
+| sMAPE | 134.256% | 89.496% |
+| MASE | 1.127 | 1.161 |
+| False-positive rate on zero-demand days | 100.000% | 35.697% |
+
+This saved run has 3,500 series but covers only stores `CA_1` (3,049 series)
+and `CA_2` (451 series). It is therefore wider than the original 500-series
+run, but still does not represent every M5 store or state.
+
+## Final model fit and future prediction
+
+After selecting the model configuration, fit a final model using all observed
+dates for the chosen series set:
+
+```bash
+python scripts/train_final_lightgbm.py \
+  --max-series 3500 \
+  --model-output data/m5_lightgbm_final_3500.joblib
+```
+
+This includes the 28 days previously held out for evaluation; it does not
+change the reported holdout scores or expand the series sample. The final model
+is a separate artifact from the holdout model.
+
+Use the final artifact for future forecasts and per-day explanations:
+
+```bash
+python scripts/predict_demand.py \
+  --unique-id FOODS_1_001_CA_1 \
+  --horizon 28 \
+  --model data/m5_lightgbm_final_3500.joblib \
+  --max-series 3500
+```
+
+Only 7- and 28-day horizons are supported. Since the M5 calendar and observed
+prices end on 2016-06-19, future rows use calendar-derived date features, the
+last observed price, and absent event/SNAP indicators. These are explicit demo
+assumptions, not observed future data. The command writes a forecast CSV and
+an explanation JSON; it does not serve requests or provide an interactive UI.

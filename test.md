@@ -48,7 +48,7 @@ python scripts/load_m5.py --all
 ### Remarques
 
 - Les deux datasets ont des schémas différents : on **ne les fusionne pas**. Une couche d'abstraction les ramène au même format (`unique_id`, `ds`, `y` + colonnes exogènes), et l'agent tourne sur l'un ou l'autre sans changer de code.
-- Promotion M5 (proxy) : `prix_actuel / prix_moyen_item < 0.95`.
+- Promotion M5 (proxy) : `prix_actuel / prix_moyen_item_passé < 0.95`, sans utiliser les prix futurs.
 
 ## Architecture
 
@@ -153,6 +153,16 @@ python scripts/train_lightgbm.py \
   --max-series 1000 \
   --model-output data/m5_lightgbm_model_1000.joblib \
   --forecast-output data/m5_lightgbm_forecast_1000.csv
+
+python -m scripts.evaluate_saved_forecasts
+python scripts/train_final_lightgbm.py \
+  --max-series 3500 \
+  --model-output data/m5_lightgbm_final_3500.joblib
+python scripts/predict_demand.py \
+  --unique-id FOODS_1_001_CA_1 \
+  --horizon 28 \
+  --model data/m5_lightgbm_final_3500.joblib \
+  --max-series 3500
 
 ```
 ## Tests

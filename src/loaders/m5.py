@@ -2,6 +2,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.features.price import running_mean_by_series
+
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
@@ -144,13 +146,14 @@ def load_m5(states=None, stores=None, max_series=None, use_cache=True) -> pd.Dat
     df = Y.merge(X, on=["unique_id", "ds"], how="left")
     df = df.merge(S, on="unique_id", how="left")
     df["ds"] = pd.to_datetime(df["ds"])
+    df = df.sort_values(["unique_id", "ds"]).reset_index(drop=True)
 
-    # --- promo proxy: price below 95% of the item's average price ---
+    # --- promo proxy: price below 95% of its past running average ---
     if "sell_price" in df.columns:
-        avg_price = df.groupby("unique_id", observed=True)["sell_price"].transform("mean")
+        avg_price = running_mean_by_series(df["sell_price"], df["unique_id"])
         df["promo"] = (df["sell_price"] / avg_price < 0.95).astype(int)
 
-    return df.sort_values(["unique_id", "ds"]).reset_index(drop=True)
+    return df
 
 
 if __name__ == "__main__":
