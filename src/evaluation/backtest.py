@@ -1,5 +1,12 @@
 import pandas as pd
-from .metrics import mae, rmse, smape, mase
+from .metrics import (
+    mae,
+    mase,
+    rmse,
+    smape,
+    wape,
+    zero_demand_false_positive_rate,
+)
 
 
 def make_cutoffs(df, horizon=28, n_folds=3):
@@ -29,6 +36,10 @@ def run_backtest(df, forecasters: dict, horizon=28, n_folds=3):
                 "mae": mae(m["y"], m["y_hat"]),
                 "rmse": rmse(m["y"], m["y_hat"]),
                 "smape": smape(m["y"], m["y_hat"]),
+                "wape": wape(m["y"], m["y_hat"]),
+                "zero_demand_false_positive_rate_pct": zero_demand_false_positive_rate(
+                    m["y"], m["y_hat"]
+                ),
                 "mase": mase(m, history),
             })
             all_preds.append(m.assign(model=name, fold=fold))

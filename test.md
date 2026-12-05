@@ -149,6 +149,10 @@ Charger les données M5 (première exécution : téléchargement, puis cache dan
 ```bash
 python scripts/load_m5.py
 python -m scripts.run_backtest
+python scripts/train_lightgbm.py \
+  --max-series 1000 \
+  --model-output data/m5_lightgbm_model_1000.joblib \
+  --forecast-output data/m5_lightgbm_forecast_1000.csv
 
 ```
 ## Tests

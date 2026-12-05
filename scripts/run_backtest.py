@@ -20,7 +20,20 @@ summary, preds = run_backtest(
 )
 
 print(summary.drop(columns="cutoff").round(3))
-print(summary.groupby("model")[["mae", "rmse", "smape", "mase"]].mean().round(3))
+print(
+    summary.groupby("model")[
+        [
+            "mae",
+            "rmse",
+            "smape",
+            "wape",
+            "zero_demand_false_positive_rate_pct",
+            "mase",
+        ]
+    ]
+    .mean()
+    .round(3)
+)
 
 summary.to_csv("data/backtest_summary.csv", index=False)
 preds.to_parquet("data/backtest_predictions.parquet")

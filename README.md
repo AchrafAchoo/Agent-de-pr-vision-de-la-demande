@@ -188,3 +188,6 @@ sont exportées dans `data/m5_lightgbm_forecast.csv` avec les colonnes
 (14 000 prévisions). `--max-series`, `--model-output` et
 `--forecast-output` permettent de modifier la taille de l'échantillon et les
 chemins de sortie.
+
+Le rapport du backtest et l'utilisation des explications LightGBM sont décrits
+dans [docs/model-quality-and-explanations.md](docs/model-quality-and-explanations.md).
