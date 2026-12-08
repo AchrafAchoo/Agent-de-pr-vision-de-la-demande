@@ -10,6 +10,7 @@ import joblib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.features.timeline import realign_history_to_today
 from src.loaders.m5 import load_m5
 from src.models.prediction import predict_future_demand
 
@@ -50,6 +51,11 @@ def main() -> None:
         default=ROOT / "data" / "m5_future_explanations.json",
         help="Path for the feature explanation JSON.",
     )
+    parser.add_argument(
+        "--no-realtime",
+        action="store_true",
+        help="Keep the original M5 dates (2016) instead of starting from today.",
+    )
     args = parser.parse_args()
     if args.max_series < 1:
         parser.error("--max-series must be positive.")
@@ -58,6 +64,8 @@ def main() -> None:
 
     model = joblib.load(args.model)
     history = load_m5(max_series=args.max_series, use_cache=False)
+    if not args.no_realtime:
+        history = realign_history_to_today(history)
     forecast, explanations = predict_future_demand(
         model, history, args.unique_id, horizon=args.horizon
     )

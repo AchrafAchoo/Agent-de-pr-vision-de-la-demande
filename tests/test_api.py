@@ -36,6 +36,7 @@ def test_series_and_forecast_endpoints(monkeypatch):
             "y_hat": [1.0] * 7,
         }
     )
+    monkeypatch.setattr(api, "REALTIME", False)
     monkeypatch.setattr(api, "load_series_history", lambda _: history)
     monkeypatch.setattr(api, "load_final_model", lambda: model)
     monkeypatch.setattr(
@@ -84,6 +85,7 @@ def test_predict_endpoint_uses_final_model_and_returns_explanations(monkeypatch)
         for _ in range(7)
     ]
 
+    monkeypatch.setattr(api, "REALTIME", False)
     monkeypatch.setattr(api, "load_series_history", lambda _: history)
     monkeypatch.setattr(api, "load_final_model", lambda: model)
 
@@ -127,3 +129,37 @@ def test_metrics_endpoint():
     payload = response.json()
     assert payload["average"]["mae"] >= 0
     assert len(payload["folds"]) == 3
+
+
+def test_predict_endpoint_realigns_history_to_today(monkeypatch):
+    unique_id = "FOODS_1_001_CA_1"
+    history = pd.DataFrame(
+        {
+            "unique_id": unique_id,
+            "ds": pd.date_range(end="2016-06-19", periods=80, freq="D"),
+            "y": 1.0,
+        }
+    )
+    seen = {}
+
+    def fake_predict(_model, hist, _uid, horizon=28, **_kw):
+        seen["last"] = hist["ds"].max()
+        start = hist["ds"].max() + pd.Timedelta(days=1)
+        fc = pd.DataFrame(
+            {
+                "unique_id": unique_id,
+                "ds": pd.date_range(start, periods=horizon, freq="D"),
+                "y_hat": 1.0,
+            }
+        )
+        return fc, [{}] * horizon
+
+    monkeypatch.setattr(api, "REALTIME", True)
+    monkeypatch.setattr(api, "load_series_history", lambda _: history)
+    monkeypatch.setattr(api, "load_final_model", lambda: object())
+    monkeypatch.setattr(api, "predict_future_demand", fake_predict)
+
+    response = client.post("/predict", json={"unique_id": unique_id, "horizon": 7})
+    assert response.status_code == 200
+    first = pd.Timestamp(response.json()["forecast"][0]["ds"])
+    assert first == pd.Timestamp.now().normalize()

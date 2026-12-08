@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -9,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from src.features.timeline import realign_history_to_today
 from src.loaders.m5 import load_m5
 from src.models.prediction import predict_future_demand
 
@@ -18,6 +20,9 @@ DATA_DIR = ROOT / "data"
 SERIES_PATH = DATA_DIR / "m5_lightgbm_forecast_3500.csv"
 MODEL_PATH = DATA_DIR / "m5_lightgbm_final_3500.joblib"
 METRICS_PATH = DATA_DIR / "backtest_summary.csv"
+# M5 s'arrête en juin 2016 : par défaut, l'historique est recalé sur la date du jour
+# pour que les prévisions commencent aujourd'hui. FORECAST_REALTIME=0 pour désactiver.
+REALTIME = os.getenv("FORECAST_REALTIME", "1").lower() not in ("0", "false", "no")
 
 
 class ForecastRequest(BaseModel):
@@ -132,6 +137,8 @@ def predict(request: ForecastRequest) -> PredictionResponse:
 
     try:
         history = load_series_history(request.unique_id)
+        if REALTIME:
+            history = realign_history_to_today(history)
         model = load_final_model()
         predictions, explanations = predict_future_demand(
             model,
@@ -163,6 +170,14 @@ def predict(request: ForecastRequest) -> PredictionResponse:
         ],
         explanations=explanations,
         assumptions=[
+            *(
+                [
+                    "les dates sont recalées sur le calendrier réel : l'historique M5 "
+                    "(arrêté en 2016) est décalé par semaines entières pour finir hier"
+                ]
+                if REALTIME
+                else []
+            ),
             "les dates à venir servent à tenir compte des jours de la semaine",
             "le dernier prix connu reste identique",
             "aucune promotion ni événement futur n'est fourni à l'estimation",
