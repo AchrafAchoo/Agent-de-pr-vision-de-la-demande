@@ -1,0 +1,27 @@
+\section{Conclusion et perspectives}
+\redacteur{Amine El Alouani}
+
+\subsection{Bilan}
+Le MVP répond à l'objectif initial : sélectionner une série, lancer une
+prévision à 7 ou 28 jours, consulter les métriques de backtest, comprendre les
+principaux facteurs et exporter le résultat. LightGBM améliore la MAE, la RMSE
+et le WAPE sur l'échantillon de 500 séries utilisé pour le backtest glissant,
+tandis que l'évaluation finale couvre 3\,500 séries pour l'utilisation
+interactive.
+
+\subsection{Limites}
+La comparaison n'est pas représentative de tous les magasins M5 : elle contient
+surtout des séries California. Le modèle génère trop fréquemment une demande
+positive les jours réels à vente nulle. Les prix futurs sont supposés constants,
+les événements et SNAP absents, et l'historique M5 peut être recalé sur la date
+réelle. La traçabilité des expériences reste basée sur des fichiers et non sur
+un outil tel que MLflow ou DVC. Enfin, aucun déploiement Docker ou CI n'est
+livré dans l'état du dépôt.
+
+\subsection{Perspectives}
+Priorité 1 : améliorer la gestion des zéros avec une cible Tweedie, un modèle
+à deux étages ou une calibration probabiliste, puis ajouter un seuil sur les
+faux positifs. Priorité 2 : lancer une évaluation stratifiée sur les états,
+magasins et catégories. Priorité 3 : intégrer Docker, GitHub Actions, un suivi
+MLflow/DVC et des covariables futures réelles. Une connexion ERP pourra ensuite
+être envisagée pour transformer les prévisions en recommandations d'approvisionnement.

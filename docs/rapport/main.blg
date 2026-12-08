@@ -1,0 +1,52 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+Warning--to sort, need author or key in streamlit
+Warning--empty year in streamlit
+Warning--empty year in jeu-de-donnees
+Warning--empty year in lightgbm
+Warning--empty year in fastapi
+You've used 4 entries,
+            2773 wiz_defined-function locations,
+            610 strings with 5327 characters,
+and the built_in function-call counts, 1238 in all, are:
+= -- 111
+> -- 40
+< -- 3
++ -- 16
+- -- 12
+* -- 60
+:= -- 178
+add.period$ -- 15
+call.type$ -- 4
+change.case$ -- 15
+chr.to.int$ -- 4
+cite$ -- 14
+duplicate$ -- 60
+empty$ -- 132
+format.name$ -- 16
+if$ -- 269
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 0
+newline$ -- 31
+num.names$ -- 12
+pop$ -- 65
+preamble$ -- 1
+purify$ -- 11
+quote$ -- 0
+skip$ -- 39
+stack$ -- 0
+substring$ -- 9
+swap$ -- 4
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 44
+warning$ -- 5
+while$ -- 9
+width$ -- 0
+write$ -- 57
+(There were 5 warnings)

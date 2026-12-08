@@ -1,0 +1,40 @@
+\section{Gestion de projet}
+\redacteur{Amine El Alouani}
+
+\subsection{Planning prévu et réel}
+
+\begin{table}[H]\centering
+\caption{Jalons prévus et atteints}\label{tab:planning}
+\begin{tabularx}{\linewidth}{lXXl}
+\toprule
+\textbf{Semaine} & \textbf{Jalon prévu} & \textbf{Réalisé} & \textbf{Écart} \\
+\midrule
+1 & Dossier de lancement, chargement M5 & Chargement, features et baseline saisonnière & Atteint \\
+2 & Modèle, API et premiers tests & Modèle LightGBM, backtest et explications & Atteint \\
+3 & MVP complet, API, interface et export & Interface Streamlit, API et 38 tests & Docker/CI non livrés \\
+4 & Évaluation, gel du code, rapport & Artefacts finaux, évaluation et rapport & En cours à la rédaction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Contributions}
+
+\begin{table}[H]\centering
+\caption{Contribution de chaque membre}\label{tab:contributions}
+\begin{tabularx}{\linewidth}{lXXl}
+\toprule
+\textbf{Membre} & \textbf{Fonctionnalités et parties réalisées} & \textbf{Sections du rapport} & \textbf{Part (\%)} \\
+\midrule
+Amine El Alouani & Features, modèle final, explications, interface Streamlit, rapport & Introduction, données principales, architecture UI, éthique & 50\,\% \\
+Achraf Alla & Chargement M5, backtesting, API, tests, intégration des artefacts & Implémentation, évaluation, qualité logicielle, gestion & 50\,\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Difficultés rencontrées}
+Les principales difficultés ont été le chargement complet de M5, le nombre élevé
+de séries, les valeurs manquantes et le phénomène des ventes nulles. Le chargement
+par blocs, les caches Parquet et les échantillons limités ont stabilisé les
+exécutions. Le backtest a montré qu'un bon MAE/RMSE pouvait masquer un sMAPE
+médiocre et un taux de faux positifs élevé ; les métriques complémentaires ont
+donc été conservées dans les rapports plutôt que masquées.

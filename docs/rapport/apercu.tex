@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries SuperStock}\\[0.25cm]
+{\large Application de prévision de la demande}\\[0.15cm]
+\textbf{Projet 35 -- Binôme El Alouani -- Alla}
+\end{center}
+\vspace{0.3cm}
+
+\section*{Objectif}
+Prévoir les ventes M5 à 7 ou 28 jours par article et magasin, mesurer la fiabilité
+du modèle et expliquer les principales variations.
+
+\section*{Fonctionnement}
+\begin{enumerate}\setlength\itemsep{0.15em}
+\item Sélection du rayon, de la région, du magasin, du produit et de l'horizon.
+\item Chargement de l'historique M5 et construction des variables.
+\item Prévision avec un modèle Poisson LightGBM.
+\item Affichage des courbes, des métriques et des attributions TreeSHAP.
+\item Export du résultat au format CSV.
+\end{enumerate}
+
+\section*{Résultats vérifiés}
+\begin{tabularx}{\linewidth}{lrrr}
+\toprule
+\textbf{Indicateur} & \textbf{LightGBM} & \textbf{Naïf saisonnier} & \textbf{Gagnant} \\
+\midrule
+MAE (ventes/jour) & 1,010 & 1,164 & LightGBM \\
+RMSE (ventes/jour) & 2,283 & 2,962 & LightGBM \\
+WAPE & 96,643\,\% & 111,401\,\% & LightGBM \\
+sMAPE & 150,237\,\% & 80,458\,\% & Naïf saisonnier \\
+Faux positifs sur les zéros & 100\,\% & 27,128\,\% & Naïf saisonnier \\
+\bottomrule
+\end{tabularx}
+
+\section*{Architecture}
+\begin{center}
+\includegraphics[width=0.95\linewidth]{figures/architecture.pdf}
+\end{center}
+
+\small
+\textbf{Dépôt :} \url{https://github.com/AchrafAchoo/Agent-de-pr-vision-de-la-demande}\\
+\textbf{Limite principale :} l'échantillon principal couvre surtout la Californie ;
+le modèle final contient 3\,500 séries CA\_1/CA\_2 et ne généralise pas encore
+à l'ensemble des magasins M5.
+\end{document}

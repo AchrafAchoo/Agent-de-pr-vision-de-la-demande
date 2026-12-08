@@ -1,0 +1,28 @@
+digraph architecture {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="white"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fillcolor="#F1F5F9", color="#94A3B8", penwidth=1.2];
+  edge [fontname="Helvetica", color="#64748B", penwidth=1.1];
+
+  user [label="Responsable\napprovisionnement", fillcolor="#DBEAFE", color="#2563EB"];
+  ui [label="Interface\nStreamlit"];
+  api [label="API FastAPI\n/series /predict\n/metrics /export"];
+  load [label="Chargement M5\nCSV / Parquet"];
+  features [label="Variables\nlags, calendrier,\nprix, promotion"];
+  model [label="LightGBM Poisson\nmodèle final 3500 séries"];
+  forecast [label="Prévision 7/28 jours"];
+  explain [label="Attributions\nTreeSHAP"];
+  metrics [label="Backtest\nMAE, RMSE, sMAPE,\nWAPE, MASE"];
+
+  user -> ui [label="sélection"];
+  ui -> api [label="HTTP JSON"];
+  api -> load [label="historique"];
+  load -> features;
+  features -> model;
+  model -> forecast;
+  model -> explain;
+  forecast -> api [label="résultat"];
+  explain -> api [label="facteurs"];
+  metrics -> api [label="qualité"];
+  api -> ui [label="JSON / CSV"];
+}

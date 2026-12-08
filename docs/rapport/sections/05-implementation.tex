@@ -1,0 +1,50 @@
+\section{Implémentation}
+\redacteur{Achraf Alla}
+
+\subsection{Organisation du dépôt}
+\texttt{src/loaders} charge et transforme M5 ; \texttt{src/features} construit les
+variables ; \texttt{src/models} entraîne, charge et interroge les modèles ;
+\texttt{src/evaluation} calcule les backtests ; \texttt{src/explain} encapsule
+TreeSHAP. Les dossiers \texttt{scripts} contiennent les étapes reproductibles,
+\texttt{api} expose FastAPI, \texttt{ui} fournit l'interface Streamlit et
+\texttt{tests} vérifie chaque composant.
+
+\subsection{API}
+
+\begin{table}[H]\centering
+\caption{Points d'entrée de l'API}\label{tab:api}
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Rôle} \\
+\midrule
+POST & \texttt{/forecast} & Prévision simple à 7 ou 28 jours \\
+POST & \texttt{/predict} & Historique, prévision, explications et hypothèses \\
+GET & \texttt{/health} & Vérification de l'état du service \\
+GET & \texttt{/series} & Catalogue des séries disponibles \\
+GET & \texttt{/metrics} & Résultats des plis de backtest \\
+GET & \texttt{/explanation/\{unique\_id\}} & Résumé explicatif de la première journée \\
+GET & \texttt{/export/\{unique\_id\}} & Téléchargement CSV \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Extraits significatifs}
+
+\begin{lstlisting}[language=Python, caption={Route principale de prévision}, label={lst:api}]
+@app.post("/predict", response_model=PredictionResponse)
+def predict(request: ForecastRequest) -> PredictionResponse:
+    if request.unique_id not in load_series_ids():
+        raise HTTPException(status_code=404, detail="Unknown M5 series")
+    history = load_series_history(request.unique_id)
+    model = load_final_model()
+    predictions, explanations = predict_future_demand(
+        model, history, request.unique_id, request.horizon
+    )
+    return PredictionResponse(...,
+        forecast=[ForecastPoint(... ) for _ in predictions],
+        explanations=explanations)
+\end{lstlisting}
+
+Cet extrait illustre les validations, la vérification du catalogue, le chargement
+en cache du modèle et le passage à la fonction commune de prédiction. Les détails
+d'historique et les hypothèses sont construits ensuite par l'API.

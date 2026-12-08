@@ -1,0 +1,38 @@
+\section{Évaluation}
+\redacteur{Achraf Alla}
+
+\subsection{Résultats}
+
+\begin{table}[H]\centering
+\caption{Critères de réussite : cibles et résultats}\label{tab:resultats}
+\begin{tabularx}{\linewidth}{Xlll}
+\toprule
+\textbf{Indicateur} & \textbf{Cible} & \textbf{Résultat} & \textbf{Atteint} \\
+\midrule
+Prévisions 7 et 28 jours disponibles & Deux horizons acceptés & 7 et 28 jours testés & oui \\
+MAE moyenne LightGBM sur 500 séries & Inférieure à la baseline & 1,010 contre 1,164 & oui \\
+RMSE moyen LightGBM sur 500 séries & Inférieur à la baseline & 2,283 contre 2,962 & oui \\
+sMAPE LightGBM sur 500 séries & Pas de seuil fixé à la semaine 1 & 150,237\,\% contre 80,458\,\% & non \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Protocole}
+La configuration principale compare trois plis de 28 jours sur 500 séries
+California. Chaque pli contient 14\,000 prévisions. Les moyennes du rapport sont
+la moyenne des scores des trois plis, conformément à l'implémentation. LightGBM
+est un Poisson à 500 itérations, avec les caractéristiques calendaires, de prix,
+de promotion et de retard produites sans fuite temporelle. La référence répète
+les ventes observées du même jour de semaine sept jours plus tôt.
+
+\subsection{Analyse des erreurs}
+Deux types d'erreurs dominent. D'abord, LightGBM prédit une demande positive pour
+toutes les observations à vente nulle : le taux de faux positifs est de 100\,\%,
+contre 27,128\,\% en moyenne pour la référence. Cela explique le sMAPE élevé
+puisque la formule implémentée attribue 200\,\% lorsque la réalité est zéro et
+la prévision positive. Ensuite, l'échantillon couvre principalement ou
+exclusivement les magasins California selon les fichiers : il ne mesure pas les
+variations propres aux autres états. La sélection du modèle final sur 3\,500
+séries privilégie la couverture, pas une supériorité démontrée sur les métriques
+communes : pour cet ensemble, MAE, RMSE, WAPE et MASE restent meilleurs que la
+référence, tandis que sMAPE reste meilleur pour la référence.

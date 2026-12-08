@@ -1,0 +1,32 @@
+\section{Cahier des charges}
+\redacteur{Amine El Alouani}
+
+\subsection{Fonctionnalités du MVP}
+
+\begin{table}[H]\centering
+\caption{Fonctionnalités prévues et état à la livraison}\label{tab:mvp}
+\begin{tabularx}{\linewidth}{lXll}
+\toprule
+\textbf{N°} & \textbf{Fonctionnalité} & \textbf{Prévue en S1} & \textbf{État final} \\
+\midrule
+F1 & Prévoir la demande à 7 ou 28 jours & oui & Livrée et testée \\
+F2 & Évaluer la fiabilité par MAE, RMSE, sMAPE et MASE & oui & Livrée ; résultats documentés \\
+F3 & Expliquer les facteurs principaux & oui & Livrée par attributions TreeSHAP \\
+F4 & Exporter la prévision au format CSV & souhaitée & Livrée par l'API \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Exigence liée à la taille de l'équipe}
+Dans un projet binôme, cette exigence est sans objet.
+
+\subsection{Hors périmètre et écarts avec la semaine 1}
+Les ventes réelles, les variables de calendrier et les prix M5 sont dans le
+périmètre. La connexion à un ERP, l'optimisation automatique des commandes, les
+droits utilisateurs, la prévision probabiliste et la gestion temps réel ont été
+explicitement exclues. La priorité est restée sur un MVP reproductible. Le
+catalogue final contient 3\,500 séries des magasins CA\_1 et CA\_2 ; il ne couvre
+pas encore toutes les régions et tous les magasins M5. Aucun LLM, agent conversationnel ou processus autonome
+n'a été ajouté : les seules fonctionnalités sont des fonctions de chargement,
+prédiction, évaluation, explication et export appelées depuis les scripts,
+l'API FastAPI ou l'interface Streamlit.

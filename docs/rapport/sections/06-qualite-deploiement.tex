@@ -1,0 +1,29 @@
+\section{Qualité logicielle et déploiement}
+\redacteur{Achraf Alla}
+
+\subsection{Tests}
+Le projet utilise \texttt{pytest}. L'exécution locale vérifie les chargements,
+les variables futures, les modèles naïf et LightGBM, les métriques, le backtest,
+les attributions, les prévisions sauvegardées et les endpoints FastAPI. Lors de
+la rédaction du rapport, la commande \texttt{python -m pytest -q} a réussi avec
+\textbf{38 tests passés} et 2 avertissements de dépréciation Pandas. La couverture
+numérique n'est pas mesurée dans le dépôt.
+
+\subsection{Intégration continue}
+Aucun workflow GitHub Actions n'est actuellement présent dans le dépôt. Il n'est
+donc pas possible de rattacher un lien d'exécution CI réussie. Le choix prévu
+pourrait exécuter pytest, contrôler les formats et lancer un build d'images
+après chaque push.
+
+\subsection{Conteneurisation et lancement}
+
+\begin{lstlisting}[language=bash, caption={Lancement de l'application}]
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8001
+streamlit run ui/app.py --server.port 8501
+\end{lstlisting}
+
+\subsection{Suivi des expériences et des données}
+MLflow et DVC ne sont pas utilisés. Les expériences sont suivies par des scripts,
+des fichiers CSV/Parquet et des artefacts \texttt{joblib} nommés explicitement
+dans \texttt{data}. Cette solution légère correspond au périmètre du MVP, mais
+ne fournit pas encore de registre centralisé des hyperparamètres.

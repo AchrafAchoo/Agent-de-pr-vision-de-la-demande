@@ -1,0 +1,34 @@
+\section{Données}
+\redacteur{Achraf Alla}
+
+\subsection{Source, licence et description}
+
+\begin{table}[H]\centering
+\caption{Description du jeu de données}\label{tab:donnees}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Source & M5 Forecasting Accuracy, Walmart/Kaggle \citep{jeu-de-donnees} \\
+Licence & Conditions de la compétition Kaggle ; usage académique \\
+Volume & 30\,490 séries, 1\,941 jours d'entraînement, environ 470 Mo de CSV locaux \\
+Format & CSV larges, calendrier, prix, événements, SNAP et identifiants \\
+Données personnelles & Aucune donnée personnelle identifiée ; seuls des identifiants techniques sont conservés \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Prétraitement}
+Le chargement filtre les ventes, convertit la table large en un format long
+\texttt{unique\_id}, \texttt{ds}, \texttt{y}, puis fusionne calendrier, prix et
+attributs statiques. Les données sont lues par blocs de 1\,000 lignes pour limiter
+la mémoire. Les variables comprennent les lags 7 et 28 jours, les effets
+hebdomadaires et calendaires, le prix courant, le prix moyen mobile et une
+variable de promotion indicative. Aucun mélange aléatoire des observations n'est
+utilisé : les backtests sont des séparations temporelles.
+
+\subsection{Jeu de test}
+La validation principale porte sur trois plis glissants de 28 jours pour
+500 séries California. À chaque pli, les 28 derniers jours constituant le
+\emph{holdout}, la vérité terrain est directement issue des ventes M5. L'évaluation
+sauvegardée supplémentaire compare les prévisions finales sur 500, 1\,000,
+2\,500 et 3\,500 séries sur une période commune. Elle ne crée pas de nouvelles
+observations : les valeurs attendues sont les ventes réelles du fichier M5.

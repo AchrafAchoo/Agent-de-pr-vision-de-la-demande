@@ -1,0 +1,36 @@
+\section{Sécurité, risques et éthique}
+\redacteur{Amine El Alouani}
+
+\begin{table}[H]\centering
+\caption{Risques et parades}\label{tab:risques}
+\begin{tabularx}{\linewidth}{XXl}
+\toprule
+\textbf{Risque} & \textbf{Parade mise en place} & \textbf{Testée ?} \\
+\midrule
+\textbf{Données historiques obsolètes} & Recalage configurable sur le calendrier réel et affichage des hypothèses & oui \\
+\textbf{Faux signal de demande sur jours à zéro} & MAE/RMSE/WAPE reportés avec le taux de faux positifs & oui \\
+\textbf{Erreur de série ou horizon} & Validation Pydantic, horizons limités à 7/28 et catalogue vérifié & oui \\
+\textbf{Données réelles indisponibles} & Erreurs HTTP 503 explicites & oui \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Garde-fous sur les opérations du système}
+L'application n'effectue aucune commande, modification de stock ni action externe.
+Les seules opérations sont la génération de prévision, le calcul d'explications
+et la création d'un CSV. Les horizons et séries sont validés côté API ; aucune
+exécution de code arbitraire n'est exposée.
+
+\subsection{Gestion des secrets et des données personnelles}
+Aucun secret n'est requis pour le fonctionnement de base. La clé \texttt{ANTHROPIC}
+présente dans les dépendances n'est pas utilisée par le pipeline final. M5 ne
+contient pas de données personnelles identifiables ; les identifiants sont ceux
+des articles, magasins et états. Les fichiers locaux volumineux sont exclu du
+suivi Git, selon \texttt{data/.gitignore}.
+
+\subsection{Limites et usages à éviter}
+La prévision ne doit pas déclencher seule des achats ou des plans de production.
+Les covariables futures des événements, promotions, ruptures fournisseur et
+variations de prix ne sont pas observées ; elles sont remplacées par des
+hypothèses clairement affichées. Les attributions TreeSHAP expliquent le modèle
+et ne constituent pas des relations causales.

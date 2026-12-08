@@ -1,0 +1,19 @@
+\section*{Résumé}
+Ce projet propose \textbf{SuperStock}, une application de prévision de la demande
+à 7 ou 28 jours pour les séries article--magasin du jeu M5. Après préparation
+de l'historique et des variables de calendrier, de prix, de retard et
+d'événement, un modèle Poisson LightGBM est comparé à une référence saisonnière
+hebdomadaire par validation temporelle sur trois plis. Le système expose les
+prévisions, les métriques, les explications TreeSHAP simplifiées et l'export
+CSV par une API FastAPI et une interface Streamlit. Sur l'évaluation limitée
+de 500 séries California, LightGBM obtient une MAE moyenne de
+\textbf{1,010 vente/jour}, contre 1,164 pour la référence, et une RMSE moyenne
+de 2,283 contre 2,962. Cependant, les 61,6 à 62,4\,\% de jours à vente nulle
+entraînent un sMAPE élevé : 150,237\,\% pour LightGBM, contre 80,458\,\% pour
+la référence. Ces résultats ne sont pas généralisables à tout M5 sans un
+échantillon stratifié ou une évaluation globale.
+
+\medskip
+\noindent\textbf{Mots-clés :} prévision de la demande, M5, LightGBM, backtesting,
+FastAPI, Streamlit, explicabilité
+\newpage

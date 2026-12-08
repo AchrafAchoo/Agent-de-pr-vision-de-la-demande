@@ -1,0 +1,38 @@
+\section{Architecture}
+\redacteur{Achraf Alla}
+
+\insererfigure{architecture.pdf}{0.95}{Architecture du système}{fig:architecture}
+
+\subsection{Composants}
+
+\begin{table}[H]\centering
+\caption{Composants et choix techniques}\label{tab:composants}
+\begin{tabularx}{\linewidth}{lllX}
+\toprule
+\textbf{Composant} & \textbf{Technologie} & \textbf{Alternative écartée} & \textbf{Justification} \\
+\midrule
+Modèle & LightGBM Poisson \citep{lightgbm} & Naïf saisonnier uniquement & Bon compromis pour des séries nombreuses et des variables catégorielles ; baseline conservée pour la comparaison \\
+Recherche ou mémoire & CSV/Parquet sur disque & Base vectorielle & Suffisant pour les données tabulaires du MVP, sans corpus documentaire à indexer \\
+API & FastAPI \citep{fastapi} & Flask & Validation Pydantic, OpenAPI automatique et réponses typées \\
+Interface & Streamlit \citep{streamlit} & Application React dédiée & Prototypage rapide et intégration directe avec pandas/Altair \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Parcours d'une requête}
+L'utilisateur sélectionne l'article, le magasin et l'horizon dans Streamlit.
+L'interface appelle \texttt{POST /predict}. L'API vérifie que la série appartient
+au catalogue des 3\,500 modèles, charge l'historique M5 et le modèle final mis
+en cache. La fonction de prédiction construit les lignes futures, les
+caractéristiques de calendrier, de prix et de retard, puis appelle LightGBM.
+La même fonction calcule les attributions TreeSHAP des 7 ou 28 jours demandés.
+La réponse JSON contient l'historique récent, la prévision, les explications
+et les hypothèses. Streamlit affiche courbes, indicateurs et bouton d'export.
+
+\subsection{Fonctionnement du pipeline}
+Le projet est une application en binôme composée de deux sous-systèmes intégrés :
+le pipeline de données et de modèle prépare les prévisions et les attributions
+TreeSHAP, tandis que l'API et l'interface les rendent accessibles. Il ne contient
+aucun agent autonome, aucun LLM et aucun appel externe à un modèle conversationnel.
+Les fonctions sont déterministes à partir des données M5, des variables construites
+et des artefacts LightGBM enregistrés.

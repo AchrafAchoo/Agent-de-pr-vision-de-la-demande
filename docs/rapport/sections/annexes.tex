@@ -1,0 +1,34 @@
+\section{Installation et reproduction}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/AchrafAchoo/Agent-de-pr-vision-de-la-demande
+cd Agent-de-pr-vision-de-la-demande
+python -m pip install -r requirements.txt
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8001
+streamlit run ui/app.py --server.port 8501
+\end{lstlisting}
+
+\section{Prompts}
+Aucun modèle de prompt système ou appel à un LLM n'est utilisé dans l'application
+finale. Les explications sont construites directement à partir des attributions
+TreeSHAP du modèle LightGBM.
+
+\section{Extrait du jeu de test}
+La série \texttt{FOODS\_1\_001\_CA\_1} est disponible dans le modèle final.
+Pour un horizon de 7 jours, le service doit retourner exactement 7 dates et 7
+valeurs \texttt{y\_hat}, avec les explications correspondantes. Pour un horizon
+de 28 jours, il doit retourner 28 points. Les horizons autres que 7 ou 28,
+comme 14, doivent produire une réponse HTTP 422. Une série inconnue doit produire
+une réponse HTTP 404. L'endpoint \texttt{/export} doit retourner un CSV contenant
+\texttt{unique\_id}, \texttt{ds} et \texttt{y\_hat}.
+
+\section{Déclaration d'utilisation d'outils d'IA générative}
+\begin{table}[H]\centering
+\caption{Outils d'IA générative utilisés}\label{tab:ia}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Outil} & \textbf{Usage} & \textbf{Vérification effectuée} \\
+\midrule
+Copilot / assistant de code & Assistance à la rédaction du rapport, à la structuration du code et à la vérification des métriques & Tests pytest exécutés ; résultats comparés aux fichiers CSV du dépôt \\
+\bottomrule
+\end{tabularx}
+\end{table}
