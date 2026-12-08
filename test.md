@@ -165,6 +165,26 @@ python scripts/predict_demand.py \
   --max-series 3500
 
 ```
+
+### Démonstration Streamlit avec le modèle final
+
+L'interface utilise le catalogue `data/m5_lightgbm_forecast_3500.csv` pour
+sélectionner un article-magasin, puis demande une nouvelle prévision au modèle
+`data/m5_lightgbm_final_3500.joblib`. Les fichiers M5 bruts doivent être
+disponibles dans `data/m5/datasets/`.
+
+Dans deux terminaux séparés, démarrer l'API puis l'interface :
+
+```powershell
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8001
+streamlit run ui/app.py
+```
+
+Les prévisions sont générées à la demande sur 7 ou 28 jours; l'API fournit
+aussi l'historique récent, les contributions des variables du modèle et les
+hypothèses de prévision. L'endpoint `GET /forecast` utilise le même modèle
+final que l'interface.
+
 ## Tests
 
 ```bash

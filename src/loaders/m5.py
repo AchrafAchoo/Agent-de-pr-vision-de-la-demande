@@ -7,14 +7,26 @@ from src.features.price import running_mean_by_series
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
-def load_m5_frames(directory, states=None, stores=None, max_series=None):
+def load_m5_frames(directory, states=None, stores=None, max_series=None, unique_id=None):
     """Load M5 frames, filtering wide sales rows before converting them to long format."""
     if max_series is not None and max_series < 1:
         raise ValueError("max_series must be a positive integer.")
+    if unique_id is not None and max_series is not None:
+        raise ValueError("unique_id and max_series cannot be used together.")
 
-    if not states and not stores and max_series is None:
+    if not states and not stores and max_series is None and unique_id is None:
         from datasetsforecast.m5 import M5
         return M5.load(str(directory))
+
+    target_item = target_store = None
+    if unique_id is not None:
+        try:
+            target_item, state_id, store_number = unique_id.rsplit("_", 2)
+        except ValueError as exc:
+            raise ValueError(f"Invalid M5 series ID: {unique_id}.") from exc
+        if state_id not in {"CA", "TX", "WI"} or not store_number.isdigit():
+            raise ValueError(f"Invalid M5 series ID: {unique_id}.")
+        target_store = f"{state_id}_{store_number}"
 
     path = Path(directory) / "m5" / "datasets"
     key_cols = ["item_id", "dept_id", "cat_id", "store_id", "state_id"]
@@ -34,15 +46,23 @@ def load_m5_frames(directory, states=None, stores=None, max_series=None):
         dtype=sales_dtypes,
         chunksize=1000,
     ):
-        if states:
-            chunk = chunk[chunk["state_id"].isin(states)]
-        if stores:
-            chunk = chunk[chunk["store_id"].isin(stores)]
-        if max_series is not None:
-            chunk = chunk.head(max_series - selected_count)
+        if unique_id is not None:
+            chunk = chunk[
+                chunk["item_id"].astype(str).eq(target_item)
+                & chunk["store_id"].astype(str).eq(target_store)
+            ]
+        else:
+            if states:
+                chunk = chunk[chunk["state_id"].isin(states)]
+            if stores:
+                chunk = chunk[chunk["store_id"].isin(stores)]
+            if max_series is not None:
+                chunk = chunk.head(max_series - selected_count)
         if not chunk.empty:
             selected_chunks.append(chunk)
             selected_count += len(chunk)
+        if unique_id is not None and selected_count:
+            break
         if max_series is not None and selected_count >= max_series:
             break
 
@@ -77,7 +97,7 @@ def load_m5_frames(directory, states=None, stores=None, max_series=None):
         usecols=list(cal_dtypes) + ["date"],
         parse_dates=["date"],
     )
-    calendar["d"] = "d_" + (np.arange(len(calendar)) + 1).astype(str)
+    calendar["d"] = [f"d_{day}" for day in range(1, len(calendar) + 1)]
     calendar["d"] = calendar["d"].astype("category")
     for col in ("event_name_1", "event_type_1", "event_name_2", "event_type_2"):
         calendar[col] = calendar[col].cat.add_categories("nan").fillna("nan")
@@ -127,9 +147,11 @@ def load_m5_frames(directory, states=None, stores=None, max_series=None):
     return y_df, x_df, s_df
 
 
-def load_m5(states=None, stores=None, max_series=None, use_cache=True) -> pd.DataFrame:
+def load_m5(
+    states=None, stores=None, max_series=None, use_cache=True, unique_id=None
+) -> pd.DataFrame:
     """Return M5 in the common format: unique_id, ds, y + exogenous + static columns."""
-    has_filter = bool(states) or bool(stores) or max_series is not None
+    has_filter = bool(states) or bool(stores) or max_series is not None or unique_id is not None
     cache_files = [
         DATA_DIR / "m5_sales.parquet",
         DATA_DIR / "m5_exog.parquet",
@@ -140,7 +162,7 @@ def load_m5(states=None, stores=None, max_series=None, use_cache=True) -> pd.Dat
         X = pd.read_parquet(DATA_DIR / "m5_exog.parquet")
         S = pd.read_parquet(DATA_DIR / "m5_static.parquet")
     else:
-        Y, X, S = load_m5_frames(DATA_DIR, states, stores, max_series)
+        Y, X, S = load_m5_frames(DATA_DIR, states, stores, max_series, unique_id)
 
     # --- merge into one dataframe ---
     df = Y.merge(X, on=["unique_id", "ds"], how="left")

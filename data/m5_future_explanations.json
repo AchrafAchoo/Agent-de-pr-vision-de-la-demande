@@ -2,11 +2,11 @@
   {
     "prediction": 0.883292836169141,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 0.88 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948268 (+10.5%); dow=0 (-5.7%); roll_mean_7=0.5714285714285714 (-5.4%).",
+    "summary": "Expected demand: 0.88 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948263 (+10.5%); dow=0 (-5.7%); roll_mean_7=0.5714285714285714 (-5.4%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.4327979804948268,
+        "value": 1.4327979804948263,
         "contribution": 0.09950804718759311,
         "impact_percent": 10.4627359847772,
         "direction": "increases"
@@ -30,11 +30,11 @@
   {
     "prediction": 0.8314974859799072,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948268 (+9.3%); dow=1 (-7.1%); roll_mean_7=0.5714285714285714 (-5.5%).",
+    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948263 (+9.3%); dow=1 (-7.1%); roll_mean_7=0.5714285714285714 (-5.5%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.4327979804948268,
+        "value": 1.4327979804948263,
         "contribution": 0.08861033829060364,
         "impact_percent": 9.265480762313306,
         "direction": "increases"
@@ -43,7 +43,7 @@
         "feature": "dow",
         "value": 1,
         "contribution": -0.07346735858068301,
-        "impact_percent": -7.08335253909582,
+        "impact_percent": -7.083352539095822,
         "direction": "decreases"
       },
       {
@@ -58,11 +58,11 @@
   {
     "prediction": 0.8314974859799072,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948268 (+9.3%); dow=2 (-7.1%); roll_mean_7=0.5714285714285714 (-5.5%).",
+    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948263 (+9.3%); dow=2 (-7.1%); roll_mean_7=0.5714285714285714 (-5.5%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.4327979804948268,
+        "value": 1.4327979804948263,
         "contribution": 0.08861206412532503,
         "impact_percent": 9.26566933663658,
         "direction": "increases"
@@ -71,7 +71,7 @@
         "feature": "dow",
         "value": 2,
         "contribution": -0.07346735858068301,
-        "impact_percent": -7.08335253909582,
+        "impact_percent": -7.083352539095822,
         "direction": "decreases"
       },
       {
@@ -86,13 +86,13 @@
   {
     "prediction": 0.8314974859799072,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948268 (+10.1%); dow=3 (-7.1%); roll_mean_7=0.42857142857142855 (-6.5%).",
+    "summary": "Expected demand: 0.83 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4327979804948263 (+10.1%); dow=3 (-7.1%); roll_mean_7=0.42857142857142855 (-6.5%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.4327979804948268,
+        "value": 1.4327979804948263,
         "contribution": 0.09599966687938893,
-        "impact_percent": 10.075869730850794,
+        "impact_percent": 10.075869730850796,
         "direction": "increases"
       },
       {
@@ -114,13 +114,13 @@
   {
     "prediction": 1.113760294418045,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.11 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.7197883467659498 (+10.3%); roll_mean_28=1.0714285714285714 (+8.8%); lag_28=6.0 (+3.1%).",
+    "summary": "Expected demand: 1.11 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.7197883467659494 (+10.3%); roll_mean_28=1.0714285714285714 (+8.8%); lag_28=6.0 (+3.1%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.7197883467659498,
+        "value": 1.7197883467659494,
         "contribution": 0.09835264511295476,
-        "impact_percent": 10.335180813395008,
+        "impact_percent": 10.33518081339501,
         "direction": "increases"
       },
       {
@@ -142,25 +142,25 @@
   {
     "prediction": 1.275628440506233,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.28 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=5 (+14.8%); roll_mean_28=1.0714285714285714 (+11.3%); roll_std_28=1.7197883467659498 (+9.2%).",
+    "summary": "Expected demand: 1.28 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=5 (+14.8%); roll_mean_28=1.0714285714285714 (+11.3%); roll_std_28=1.7197883467659494 (+9.2%).",
     "top_factors": [
       {
         "feature": "dow",
         "value": 5,
         "contribution": 0.13823041113492116,
-        "impact_percent": 14.824008709852372,
+        "impact_percent": 14.824008709852373,
         "direction": "increases"
       },
       {
         "feature": "roll_mean_28",
         "value": 1.0714285714285714,
         "contribution": 0.1071704823219649,
-        "impact_percent": 11.312400626942681,
+        "impact_percent": 11.31240062694268,
         "direction": "increases"
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7197883467659498,
+        "value": 1.7197883467659494,
         "contribution": 0.08761130517023714,
         "impact_percent": 9.156375437110269,
         "direction": "increases"
@@ -170,13 +170,13 @@
   {
     "prediction": 1.4112476421437876,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.41 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=6 (+14.5%); roll_mean_28=1.1428571428571428 (+13.9%); roll_std_28=1.7578245333215405 (+10.8%).",
+    "summary": "Expected demand: 1.41 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=6 (+14.5%); roll_mean_28=1.1428571428571428 (+13.9%); roll_std_28=1.7578245333215399 (+10.8%).",
     "top_factors": [
       {
         "feature": "dow",
         "value": 6,
         "contribution": 0.13575027255733352,
-        "impact_percent": 14.539582110702717,
+        "impact_percent": 14.539582110702721,
         "direction": "increases"
       },
       {
@@ -188,7 +188,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7578245333215405,
+        "value": 1.7578245333215399,
         "contribution": 0.10256641369287245,
         "impact_percent": 10.80108865609828,
         "direction": "increases"
@@ -198,18 +198,18 @@
   {
     "prediction": 1.0692253978384334,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.07 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.1428571428571428 (+13.2%); roll_std_28=1.7578245333215405 (+10.1%); dow=0 (-5.2%).",
+    "summary": "Expected demand: 1.07 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.1428571428571428 (+13.2%); roll_std_28=1.7578245333215399 (+10.1%); dow=0 (-5.2%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
         "value": 1.1428571428571428,
         "contribution": 0.12439052868820304,
-        "impact_percent": 13.245804200691355,
+        "impact_percent": 13.245804200691358,
         "direction": "increases"
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7578245333215405,
+        "value": 1.7578245333215399,
         "contribution": 0.09582177422426175,
         "impact_percent": 10.056289783734965,
         "direction": "increases"
@@ -226,27 +226,27 @@
   {
     "prediction": 0.975748587227086,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 0.98 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4777897123279873 (+11.9%); dow=1 (-6.8%); roll_mean_7=1.5714285714285714 (+4.6%).",
+    "summary": "Expected demand: 0.98 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.4777897123279866 (+11.9%); dow=1 (-6.8%); roll_mean_7=1.5714285714285714 (+4.6%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.4777897123279873,
+        "value": 1.4777897123279866,
         "contribution": 0.11208056051146376,
-        "impact_percent": 11.860297224284702,
+        "impact_percent": 11.860297224284704,
         "direction": "increases"
       },
       {
         "feature": "dow",
         "value": 1,
         "contribution": -0.0703715695289664,
-        "impact_percent": -6.79525648695262,
+        "impact_percent": -6.795256486952621,
         "direction": "decreases"
       },
       {
         "feature": "roll_mean_7",
         "value": 1.5714285714285714,
         "contribution": 0.045259904822865474,
-        "impact_percent": 4.62997629272812,
+        "impact_percent": 4.629976292728121,
         "direction": "increases"
       }
     ]
@@ -254,7 +254,7 @@
   {
     "prediction": 1.1813319013127503,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.18 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_7=2.2857142857142856 (+12.4%); roll_std_28=1.6630914033428883 (+12.3%); roll_mean_28=1.1071428571428572 (+7.9%).",
+    "summary": "Expected demand: 1.18 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_7=2.2857142857142856 (+12.4%); roll_std_28=1.6630914033428876 (+12.3%); roll_mean_28=1.1071428571428572 (+7.9%).",
     "top_factors": [
       {
         "feature": "roll_mean_7",
@@ -265,7 +265,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.6630914033428883,
+        "value": 1.6630914033428876,
         "contribution": 0.1163173548828874,
         "impact_percent": 12.335231691349279,
         "direction": "increases"
@@ -282,7 +282,7 @@
   {
     "prediction": 1.130877459353041,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.13 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_7=2.2857142857142856 (+12.3%); roll_std_28=1.6630914033428883 (+11.8%); roll_mean_28=1.1071428571428572 (+8.3%).",
+    "summary": "Expected demand: 1.13 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_7=2.2857142857142856 (+12.3%); roll_std_28=1.6630914033428876 (+11.8%); roll_mean_28=1.1071428571428572 (+8.3%).",
     "top_factors": [
       {
         "feature": "roll_mean_7",
@@ -293,16 +293,16 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.6630914033428883,
+        "value": 1.6630914033428876,
         "contribution": 0.11166391026873658,
-        "impact_percent": 11.813700312276112,
+        "impact_percent": 11.813700312276113,
         "direction": "increases"
       },
       {
         "feature": "roll_mean_28",
         "value": 1.1071428571428572,
         "contribution": 0.07955864730782265,
-        "impact_percent": 8.280906150365393,
+        "impact_percent": 8.280906150365391,
         "direction": "increases"
       }
     ]
@@ -310,13 +310,13 @@
   {
     "prediction": 1.0628779685436884,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.06 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.6212053782007014 (+11.0%); roll_mean_28=1.0357142857142858 (+3.8%); roll_mean_7=1.5714285714285714 (+3.4%).",
+    "summary": "Expected demand: 1.06 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_std_28=1.621205378200701 (+11.0%); roll_mean_28=1.0357142857142858 (+3.8%); roll_mean_7=1.5714285714285714 (+3.4%).",
     "top_factors": [
       {
         "feature": "roll_std_28",
-        "value": 1.6212053782007014,
+        "value": 1.621205378200701,
         "contribution": 0.10450580522475297,
-        "impact_percent": 11.016183858649539,
+        "impact_percent": 11.016183858649537,
         "direction": "increases"
       },
       {
@@ -338,7 +338,7 @@
   {
     "prediction": 1.2389856900188245,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=5 (+14.8%); roll_std_28=1.6212053782007014 (+9.4%); roll_mean_28=1.0357142857142858 (+8.1%).",
+    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=5 (+14.8%); roll_std_28=1.621205378200701 (+9.4%); roll_mean_28=1.0357142857142858 (+8.1%).",
     "top_factors": [
       {
         "feature": "dow",
@@ -349,7 +349,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.6212053782007014,
+        "value": 1.621205378200701,
         "contribution": 0.08971813413065086,
         "impact_percent": 9.386591678061155,
         "direction": "increases"
@@ -358,7 +358,7 @@
         "feature": "roll_mean_28",
         "value": 1.0357142857142858,
         "contribution": 0.0780258250631848,
-        "impact_percent": 8.115057909157558,
+        "impact_percent": 8.115057909157557,
         "direction": "increases"
       }
     ]
@@ -366,13 +366,13 @@
   {
     "prediction": 1.2546430890477231,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.25 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=6 (+15.1%); roll_mean_28=1.0714285714285714 (+12.0%); roll_std_28=1.6085091194337657 (+8.5%).",
+    "summary": "Expected demand: 1.25 (feature-independent baseline: 0.89). Top model attributions (not causal): dow=6 (+15.1%); roll_mean_28=1.0714285714285714 (+12.0%); roll_std_28=1.608509119433765 (+8.5%).",
     "top_factors": [
       {
         "feature": "dow",
         "value": 6,
         "contribution": 0.14096452250677174,
-        "impact_percent": 15.138379904920562,
+        "impact_percent": 15.138379904920566,
         "direction": "increases"
       },
       {
@@ -384,9 +384,9 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.6085091194337657,
+        "value": 1.608509119433765,
         "contribution": 0.08154787448271028,
-        "impact_percent": 8.496515848638905,
+        "impact_percent": 8.496515848638904,
         "direction": "increases"
       }
     ]
@@ -394,7 +394,7 @@
   {
     "prediction": 1.042291882167015,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.04 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.1071428571428572 (+11.6%); roll_std_28=1.594882689620398 (+9.7%); dow=0 (-5.2%).",
+    "summary": "Expected demand: 1.04 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.1071428571428572 (+11.6%); roll_std_28=1.5948826896203974 (+9.7%); dow=0 (-5.2%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -405,9 +405,9 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.594882689620398,
+        "value": 1.5948826896203974,
         "contribution": 0.0927698023766812,
-        "impact_percent": 9.720913126047654,
+        "impact_percent": 9.720913126047652,
         "direction": "increases"
       },
       {
@@ -422,7 +422,7 @@
   {
     "prediction": 1.1889271824817695,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.19 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.2142857142857142 (+16.8%); roll_std_28=1.7502834237608678 (+10.2%); dow=1 (-7.0%).",
+    "summary": "Expected demand: 1.19 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.2142857142857142 (+16.8%); roll_std_28=1.750283423760867 (+10.2%); dow=1 (-7.0%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -433,9 +433,9 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7502834237608678,
+        "value": 1.750283423760867,
         "contribution": 0.09738446339640157,
-        "impact_percent": 10.22840800472,
+        "impact_percent": 10.228408004720002,
         "direction": "increases"
       },
       {
@@ -450,7 +450,7 @@
   {
     "prediction": 1.1328169913279695,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.13 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.6%); roll_std_28=1.7347216662217777 (+8.4%); dow=2 (-7.0%).",
+    "summary": "Expected demand: 1.13 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.6%); roll_std_28=1.734721666221777 (+8.4%); dow=2 (-7.0%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -461,7 +461,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7347216662217777,
+        "value": 1.734721666221777,
         "contribution": 0.08060461401858723,
         "impact_percent": 8.39422362643274,
         "direction": "increases"
@@ -470,7 +470,7 @@
         "feature": "dow",
         "value": 2,
         "contribution": -0.07207168642937116,
-        "impact_percent": -6.95358082352185,
+        "impact_percent": -6.953580823521849,
         "direction": "decreases"
       }
     ]
@@ -478,7 +478,7 @@
   {
     "prediction": 1.1154360202208478,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.12 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.7%); roll_std_28=1.7347216662217777 (+8.3%); dow=3 (-7.0%).",
+    "summary": "Expected demand: 1.12 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.7%); roll_std_28=1.734721666221777 (+8.3%); dow=3 (-7.0%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -489,7 +489,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7347216662217777,
+        "value": 1.734721666221777,
         "contribution": 0.07950958467413034,
         "impact_percent": 8.275593734252693,
         "direction": "increases"
@@ -498,7 +498,7 @@
         "feature": "dow",
         "value": 3,
         "contribution": -0.072546076877599,
-        "impact_percent": -6.997710687800321,
+        "impact_percent": -6.997710687800322,
         "direction": "decreases"
       }
     ]
@@ -506,7 +506,7 @@
   {
     "prediction": 1.2352389152445686,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.5%); roll_std_28=1.7347216662217777 (+9.0%); dept_id=FOODS_1 (+3.1%).",
+    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.5%); roll_std_28=1.734721666221777 (+9.0%); dept_id=FOODS_1 (+3.1%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -517,7 +517,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7347216662217777,
+        "value": 1.734721666221777,
         "contribution": 0.08583104262628385,
         "impact_percent": 8.962221304429246,
         "direction": "increases"
@@ -534,7 +534,7 @@
   {
     "prediction": 1.5202180579404223,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.52 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.6%); dow=5 (+14.3%); roll_std_28=1.7347216662217777 (+9.4%).",
+    "summary": "Expected demand: 1.52 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.25 (+25.6%); dow=5 (+14.3%); roll_std_28=1.734721666221777 (+9.4%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -552,7 +552,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7347216662217777,
+        "value": 1.734721666221777,
         "contribution": 0.0896348483302082,
         "impact_percent": 9.377481707586412,
         "direction": "increases"
@@ -562,7 +562,7 @@
   {
     "prediction": 1.5141324042761768,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.51 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.2857142857142858 (+27.2%); dow=6 (+14.4%); roll_std_28=1.7396709535009853 (+8.7%).",
+    "summary": "Expected demand: 1.51 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.2857142857142858 (+27.2%); dow=6 (+14.4%); roll_std_28=1.7396709535009849 (+8.7%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -580,9 +580,9 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7396709535009853,
+        "value": 1.7396709535009849,
         "contribution": 0.083627590559334,
-        "impact_percent": 8.722392595243743,
+        "impact_percent": 8.722392595243745,
         "direction": "increases"
       }
     ]
@@ -590,7 +590,7 @@
   {
     "prediction": 1.2942361239358724,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.29 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+27.6%); roll_std_28=1.725930467555394 (+9.4%); roll_mean_7=2.142857142857143 (+7.8%).",
+    "summary": "Expected demand: 1.29 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+27.6%); roll_std_28=1.725930467555393 (+9.4%); roll_mean_7=2.142857142857143 (+7.8%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -601,16 +601,16 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.725930467555394,
+        "value": 1.725930467555393,
         "contribution": 0.08996163226613642,
-        "impact_percent": 9.413230352284016,
+        "impact_percent": 9.413230352284014,
         "direction": "increases"
       },
       {
         "feature": "roll_mean_7",
         "value": 2.142857142857143,
         "contribution": 0.07527892607403447,
-        "impact_percent": 7.8184842812561754,
+        "impact_percent": 7.818484281256177,
         "direction": "increases"
       }
     ]
@@ -618,7 +618,7 @@
   {
     "prediction": 1.1716352985243197,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.17 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+31.2%); dow=1 (-7.1%); roll_std_28=1.725930467555394 (+7.6%).",
+    "summary": "Expected demand: 1.17 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+31.2%); dow=1 (-7.1%); roll_std_28=1.725930467555393 (+7.6%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -636,7 +636,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.725930467555394,
+        "value": 1.725930467555393,
         "contribution": 0.07317353283474783,
         "impact_percent": 7.591722768221965,
         "direction": "increases"
@@ -646,13 +646,13 @@
   {
     "prediction": 1.146183874935007,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.15 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+32.3%); dow=2 (-7.2%); roll_std_28=1.725930467555394 (+7.3%).",
+    "summary": "Expected demand: 1.15 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+32.3%); dow=2 (-7.2%); roll_std_28=1.725930467555393 (+7.3%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
         "value": 1.3571428571428572,
         "contribution": 0.2795367023561024,
-        "impact_percent": 32.25169513922886,
+        "impact_percent": 32.25169513922885,
         "direction": "increases"
       },
       {
@@ -664,7 +664,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.725930467555394,
+        "value": 1.725930467555393,
         "contribution": 0.07003522102301026,
         "impact_percent": 7.25459567547891,
         "direction": "increases"
@@ -674,7 +674,7 @@
   {
     "prediction": 1.1415304399594295,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.14 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3214285714285714 (+30.5%); roll_std_28=1.7438478405541273 (+7.7%); dow=3 (-7.1%).",
+    "summary": "Expected demand: 1.14 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3214285714285714 (+30.5%); roll_std_28=1.7438478405541264 (+7.7%); dow=3 (-7.1%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -685,7 +685,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7438478405541273,
+        "value": 1.7438478405541264,
         "contribution": 0.07412134450513114,
         "impact_percent": 7.693747801319029,
         "direction": "increases"
@@ -694,7 +694,7 @@
         "feature": "dow",
         "value": 3,
         "contribution": -0.0740260669496844,
-        "impact_percent": -7.135251348152259,
+        "impact_percent": -7.135251348152261,
         "direction": "decreases"
       }
     ]
@@ -702,7 +702,7 @@
   {
     "prediction": 1.2406723020830954,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+33.9%); roll_std_28=1.725930467555394 (+7.1%); dept_id=FOODS_1 (+3.2%).",
+    "summary": "Expected demand: 1.24 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3571428571428572 (+33.9%); roll_std_28=1.725930467555393 (+7.1%); dept_id=FOODS_1 (+3.2%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -713,7 +713,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.725930467555394,
+        "value": 1.725930467555393,
         "contribution": 0.06878452916149484,
         "impact_percent": 7.120537076031984,
         "direction": "increases"
@@ -722,7 +722,7 @@
         "feature": "dept_id",
         "value": "FOODS_1",
         "contribution": 0.031289990899211535,
-        "impact_percent": 3.1784668670754317,
+        "impact_percent": 3.178466867075431,
         "direction": "increases"
       }
     ]
@@ -730,13 +730,13 @@
   {
     "prediction": 1.4729080813837636,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.47 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3928571428571428 (+40.0%); dow=5 (+15.2%); roll_std_28=1.7070504280838237 (+6.0%).",
+    "summary": "Expected demand: 1.47 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.3928571428571428 (+40.0%); dow=5 (+15.2%); roll_std_28=1.7070504280838228 (+6.0%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
         "value": 1.3928571428571428,
         "contribution": 0.33672322896316537,
-        "impact_percent": 40.035143338043206,
+        "impact_percent": 40.03514333804321,
         "direction": "increases"
       },
       {
@@ -748,9 +748,9 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.7070504280838237,
+        "value": 1.7070504280838228,
         "contribution": 0.05815054976963029,
-        "impact_percent": 5.987454756871189,
+        "impact_percent": 5.98745475687119,
         "direction": "increases"
       }
     ]
@@ -758,7 +758,7 @@
   {
     "prediction": 1.7457664102594785,
     "baseline_prediction": 0.8911073133890901,
-    "summary": "Expected demand: 1.75 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.5714285714285714 (+55.4%); dow=6 (+15.9%); roll_std_28=1.8141128109919993 (+6.7%).",
+    "summary": "Expected demand: 1.75 (feature-independent baseline: 0.89). Top model attributions (not causal): roll_mean_28=1.5714285714285714 (+55.4%); dow=6 (+15.9%); roll_std_28=1.8141128109919984 (+6.7%).",
     "top_factors": [
       {
         "feature": "roll_mean_28",
@@ -776,7 +776,7 @@
       },
       {
         "feature": "roll_std_28",
-        "value": 1.8141128109919993,
+        "value": 1.8141128109919984,
         "contribution": 0.064860888703139,
         "impact_percent": 6.701058083368042,
         "direction": "increases"
